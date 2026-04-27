@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>طقس غزة</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+
+        button {
+            background-color: #0077b6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #00b4d8;
+        }
+
+        .temp {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #023e8a;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🌍 طقس فلسطين</h2>
+    <p>مدينة غزة</p>
+    <button onclick="getWeather()">اعرض درجة الحرارة</button>
+    <div id="result" class="temp">—</div>
+</div>
+
+<script>
+    function getWeather() {
+        const apiKey = "83922caab12797190d352cfdd7988056";
+        const url = `https://api.openweathermap.org/data/2.5/weather?q=gaza&appid=${apiKey}&units=metric`;
+
+        document.getElementById("result").innerHTML = "⏳ جاري التحميل...";
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                const temp = data.main.temp;
+                document.getElementById("result").innerHTML = `${temp}°C`;
+            })
+            .catch(() => {
+                document.getElementById("result").innerHTML = "❌ خطأ في جلب البيانات";
+            });
+    }
+</script>
+
+</body>
+</html>
